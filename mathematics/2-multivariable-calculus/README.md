@@ -8,16 +8,14 @@
 
 ## Introduction
 
-In the [linear algebra section](../1-linear-algebra/README.md), we used vectors to collect numbers and matrices to transform them. Multivariable calculus helps us answer the next question: **how does an output change when we change its inputs?**
-
-Imagine standing on a hill. Your height depends on both your east–west position and your north–south position. Partial derivatives describe the slope in each of these directions. Combining them tells us which way is downhill, and gradient descent uses this information to take repeated downhill steps.
+In the [linear algebra section](../1-linear-algebra/README.md), we used vectors to collect numbers and matrices to transform them. Multivariable calculus helps us determine how an output changes with respect to its inputs.
 
 We will focus on two topics:
 
 1. [Partial derivatives](#1-partial-derivatives): measure change one variable at a time and combine those measurements into a gradient.
-2. [Gradient descent](#2-gradient-descent): use the gradient to search for inputs that make a function smaller.
+2. [Gradient descent](#2-gradient-descent): use the gradient to search for inputs that minimize a function.
 
-You should be comfortable with vectors, dot products, and basic single-variable derivatives. We will briefly review the derivative rules as we use them. Throughout this section, vectors are column vectors, and $`\|\mathbf{x}\|`$ means the usual Euclidean length.
+You should be comfortable with basic linear algebra and single-variable calculus. We will briefly review the derivative rules as we use them.
 
 ## 1. Partial derivatives
 
@@ -37,11 +35,15 @@ f(1,2)=1^2+3(1)(2)+2^2=11.
 
 We can picture $`z=f(x,y)`$ as a surface above the $`xy`$-plane. Each input pair gives a location in the plane, and the output gives its height. More generally, $`f:\mathbb{R}^n\to\mathbb{R}`$ takes a vector of $`n`$ real numbers and returns one real number.
 
+![3D plot of the surface z = x squared + 3xy + y squared over the xy-plane.](assets/function-surface.svg)
+
+*Figure 1. A portion of the surface $`z=x^2+3xy+y^2`$ for nonnegative $`x`$ and $`y`$. Each input pair in the $`xy`$-plane determines a height on the surface.*
+
 ### Holding Other Variables Constant
 
 An ordinary derivative measures the slope of a curve. A **partial derivative** measures the slope when we change one input while keeping the others fixed. The symbol $`\partial`$ distinguishes this from a derivative with respect to a single independent variable.
 
-To find $`\frac{\partial f}{\partial x}`$, treat $`y`$ as a constant. The familiar rules still apply: $`\frac{d}{dx}x^k=kx^{k-1}`$, constants have derivative zero, and we differentiate sums term by term.
+To find $`\frac{\partial f}{\partial x}`$, treat $`y`$ as a constant and differentiate.
 
 ```math
 \begin{aligned}
@@ -54,7 +56,7 @@ To find $`\frac{\partial f}{\partial x}`$, treat $`y`$ as a constant. The famili
 \end{aligned}
 ```
 
-When differentiating with respect to $`x`$, the term $`3xy`$ behaves like a constant times $`x`$, and $`y^2`$ is a constant. When differentiating with respect to $`y`$, their roles change.
+When differentiating with respect to $`x`$, the term $`3xy`$ behaves like a constant times $`x`$, and $`y^2`$ is a constant. Likewise, when differentiating with respect to $`y`$, we would treat $`x`$ as a constant.
 
 At $`(1,2)`$, these derivatives are
 
@@ -75,7 +77,7 @@ Formally, the partial derivative is a limit:
 
 ![Two slices of f(x,y) = x squared + 3xy + y squared through (1,2): fixing y gives slope 8, and fixing x gives slope 7.](assets/partial-derivatives.svg)
 
-*Figure 1. Each panel holds one variable fixed. The dashed line is tangent to the resulting curve at the marked point; its slope is the corresponding partial derivative.*
+*Figure 2. Each panel holds one variable fixed. The dashed line is tangent to the resulting curve at the marked point; its slope is the corresponding partial derivative.*
 
 > **Try it:** For $`g(x,y)=x^2y+3y^2`$, find both partial derivatives and evaluate them at $`(2,1)`$.
 
@@ -317,7 +319,7 @@ The points approach $`(3,1)`$, and the function values decrease:
 
 ![Contour plot of the objective function showing gradient descent moving from (0,0) toward (3,1), alongside function values for learning rates 0.05, 0.2, and 0.6.](assets/gradient-descent.svg)
 
-*Figure 2. Left: each ellipse is a contour, joining points with the same function value. The arrows show updates with $`\eta=0.2`$. Right: a small learning rate progresses slowly, while a rate of 0.6 eventually makes the values grow. The vertical axis uses a logarithmic scale: equal vertical distances represent equal ratios rather than equal differences.*
+*Figure 3. Left: each ellipse is a contour, joining points with the same function value. The arrows show updates with $`\eta=0.2`$. Right: a small learning rate progresses slowly, while a rate of 0.6 eventually makes the values grow. The vertical axis uses a logarithmic scale: equal vertical distances represent equal ratios rather than equal differences.*
 
 > **Try it:** Starting at $`[0,0]^T`$, take one gradient descent step on the same function with $`\eta=0.1`$. What is the new function value?
 
@@ -358,7 +360,7 @@ To shrink both errors from any starting point, both multipliers must have absolu
 \quad\Longrightarrow\quad 0<\eta<0.5.
 ```
 
-At $`\eta=0.6`$, the second multiplier is $`-1.4`$. Unless the second coordinate starts at its optimal value, its error switches sign and grows in magnitude at each step. This explains the growing function values in Figure 2.
+At $`\eta=0.6`$, the second multiplier is $`-1.4`$. Unless the second coordinate starts at its optimal value, its error switches sign and grows in magnitude at each step. This explains the growing function values in Figure 3.
 
 The range $`0<\eta<0.5`$ is specific to this function. For other functions, the appropriate rate may differ. One practical approach is to try a step, check the resulting function value, and reduce the rate if it does not give a decrease. Always evaluate a revised trial step from the same current point.
 
@@ -453,6 +455,6 @@ Try changing `learning_rate` to `0.05` and comparing how many updates are needed
 
 ## Sources and illustration credits
 
-Both figures are original plots of the functions and iterations worked out in this section.
+All three figures are original plots of the functions and iterations worked out in this section.
 
 - MIT OpenCourseWare, Denis Auroux: [Functions of two variables and tangent approximation](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/part-a-functions-of-two-variables-tangent-approximation-and-optimization/) and [chain rule, gradient, and directional derivatives](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/part-b-chain-rule-gradient-and-directional-derivatives/).
