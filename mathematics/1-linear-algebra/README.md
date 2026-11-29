@@ -67,6 +67,23 @@ The length of the vector, or **magnitude**, can be derived from the Pythagorean 
 \|\mathbf{x}\|=\sqrt{2^2+1^2}=\sqrt{5}.
 ```
 
+> **Try it:** For the vectors below, find $`\mathbf{a}+2\mathbf{b}`$.
+
+```math
+\mathbf{a}=\begin{bmatrix}1\\-2\end{bmatrix},
+\qquad
+\mathbf{b}=\begin{bmatrix}3\\1\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+First multiply each entry of $`\mathbf{b}`$ by 2, then add matching entries:
+
+$`\displaystyle \mathbf{a}+2\mathbf{b} =\begin{bmatrix}1\\-2\end{bmatrix} +\begin{bmatrix}6\\2\end{bmatrix} =\begin{bmatrix}7\\0\end{bmatrix}.`$
+
+</details>
+
 ### Unit Vectors
 
 A **unit vector** is a vector with a magnitude (length) of exactly 1. Unit vectors are useful because they represent direction without carrying any additional magnitude.
@@ -100,6 +117,21 @@ Dividing by its magnitude gives us
 
 This new vector points in exactly the same direction as the original vector but has a magnitude of 1.
 
+> **Try it:** Find the unit vector pointing in the same direction as $`\mathbf{v}`$ below.
+
+```math
+\mathbf{v}=\begin{bmatrix}5\\12\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Find the length, then divide every entry by it:
+
+$`\displaystyle \|\mathbf{v}\|=\sqrt{5^2+12^2}=\sqrt{169}=13, \qquad \hat{\mathbf{v}}=\frac{\mathbf{v}}{13} =\begin{bmatrix}5/13\\12/13\end{bmatrix}.`$
+
+</details>
+
 ### Dot Product
 
 Suppose a viewer likes action with weight 3 and comedy with weight 2. Let's represent this as $`\mathbf{w}=\begin{bmatrix}3\\2\end{bmatrix}`$.
@@ -115,6 +147,23 @@ The **dot product** multiplies matching entries, then adds the results:
 This is a weighted score where each feature contributes according to its weight. 
 
 Geometrically, the dot product also measures alignment. For two nonzero vectors, it is positive when the angle between them is less than 90°, zero when they are perpendicular, and negative when the angle is greater than 90°. 
+
+> **Try it:** Find the dot product $`\mathbf{a}\cdot\mathbf{b}`$ for these vectors.
+
+```math
+\mathbf{a}=\begin{bmatrix}2\\-1\end{bmatrix},
+\qquad
+\mathbf{b}=\begin{bmatrix}3\\4\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Multiply matching entries, then add:
+
+$`\displaystyle \mathbf{a}\cdot\mathbf{b}=(2)(3)+(-1)(4)=6-4=2.`$
+
+</details>
 
 ## Matrices
 
@@ -149,6 +198,23 @@ A **square matrix** is a matrix with the same number of rows and columns, writte
 ### Matrix Arithmetic
 
 Like vectors, matrices can be added or subtracted entry by entry if they have the same shape. Multiplying a matrix by a scalar multiplies every entry by that scalar.
+
+> **Try it:** For this exercise, let $`A`$ and $`B`$ be the matrices below. Find $`3A-2B`$.
+
+```math
+A=\begin{bmatrix}1&2\\0&-1\end{bmatrix},
+\qquad
+B=\begin{bmatrix}2&0\\-1&3\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Scale each matrix, then subtract matching entries:
+
+$`\displaystyle 3A-2B =\begin{bmatrix}3&6\\0&-3\end{bmatrix} -\begin{bmatrix}4&0\\-2&6\end{bmatrix} =\begin{bmatrix}-1&6\\2&-9\end{bmatrix}.`$
+
+</details>
 
 ### Matrix Multiplication
 
@@ -191,6 +257,23 @@ This is where the shape rule comes from. A dot product needs two vectors of the 
 
 The inner dimensions ($`n`$) must match, and the outer dimensions give the shape of the result. Here, $`X`$ is $`3\times 2`$ (3 movies, 2 features) and $`W`$ is $`2\times 2`$ (2 features, 2 viewers), so $`XW`$ is $`3\times 2`$: one score per movie per viewer.
 
+> **Try it:** Use these new matrices $`A`$ and $`B`$ to find $`AB`$.
+
+```math
+A=\begin{bmatrix}1&2\\3&1\end{bmatrix},
+\qquad
+B=\begin{bmatrix}2&0\\1&4\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Each output entry is the dot product of a row of $`A`$ with a column of $`B`$:
+
+$`\displaystyle AB =\begin{bmatrix}(1)(2)+(2)(1)&(1)(0)+(2)(4)\\(3)(2)+(1)(1)&(3)(0)+(1)(4)\end{bmatrix} =\begin{bmatrix}4&8\\7&4\end{bmatrix}.`$
+
+</details>
+
 ### Identity Matrix
 
 The **identity matrix** $`I`$ is the matrix equivalent of the number 1. It has ones on its main diagonal and zeros everywhere else. For example,
@@ -200,16 +283,6 @@ I=\begin{bmatrix}1&0\\0&1\end{bmatrix}.
 ```
 
 Multiplying by an identity matrix of the appropriate shape leaves a matrix or vector unchanged: $`AI=IA=A`$ for a square matrix $`A`$, and $`I\mathbf{x}=\mathbf{x}`$.
-
-
-> **Try it:** A dataset has 100 rows and 5 features. What shape should a weight column vector have to produce one score per row? What is the output shape?
-
-<details>
-<summary>Check your answer</summary>
-
-The weights have shape $`5\times1`$, and the output has shape $`100\times1`$. The five weights combine the five features into one score for each example.
-
-</details>
 
 ## 2. Linear transformations
 
@@ -263,6 +336,23 @@ B=\begin{bmatrix}1&2\\1&2\end{bmatrix}
 
 point in the same direction. They span only a line, so $`B`$ has rank 1. Applying $`B`$ collapses two-dimensional space into one dimension.
 
+> **Try it:** Do the vectors below span a line or the whole plane? Are they linearly independent? What is the rank of the matrix $`C`$ whose columns are these vectors?
+
+```math
+\mathbf{u}=\begin{bmatrix}1\\2\end{bmatrix},
+\qquad
+\mathbf{v}=\begin{bmatrix}2\\4\end{bmatrix},
+\qquad
+C=\begin{bmatrix}1&2\\2&4\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Since $`\mathbf{v}=2\mathbf{u}`$, the vectors are **linearly dependent**. Every linear combination is a multiple of $`\mathbf{u}`$, so they span the line $`y=2x`$. There is only one independent column direction, so $`C`$ has **rank 1**.
+
+</details>
+
 ### The Determinant
 
 The **determinant** is a scalar associated with a square matrix that describes how the matrix scales space under a linear transformation. We write the determinant of a matrix $`A`$ as $`\det(A)`$.
@@ -302,6 +392,21 @@ Therefore, a square matrix is invertible if and only if
 \boxed{\det(A)\neq0}.
 ```
 
+> **Try it:** Find the determinant of the matrix below.
+
+```math
+M=\begin{bmatrix}3&1\\2&4\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Use $`ad-bc`$:
+
+$`\displaystyle \det(M)=(3)(4)-(1)(2)=12-2=10.`$
+
+</details>
+
 ### Inverse Matrices
 
 An **inverse matrix** reverses a transformation. If a square matrix $`A`$ has an inverse, written as $`A^{-1}`$, then
@@ -335,6 +440,23 @@ A matrix is **invertible** if it has an inverse. For an $`n\times n`$ matrix, th
 
 A square matrix $`Q`$ whose columns are orthonormal is called an **orthogonal matrix**. It satisfies $`Q^TQ=I`$, so its inverse is simply its transpose: $`Q^{-1}=Q^T`$.
 
+> **Try it:** Find $`M^{-1}`$ for the matrix below.
+
+```math
+M=\begin{bmatrix}2&1\\1&1\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+The determinant is $`(2)(1)-(1)(1)=1`$, so the inverse exists. Swap the diagonal entries, negate the other two entries, and divide by the determinant:
+
+$`\displaystyle M^{-1}=\frac11\begin{bmatrix}1&-1\\-1&2\end{bmatrix} =\begin{bmatrix}1&-1\\-1&2\end{bmatrix}.`$
+
+You can check your result by multiplying $`MM^{-1}`$; it gives the identity matrix.
+
+</details>
+
 ### Systems of Linear Equations
 
 Matrices also allow us to write systems of linear equations in a compact form. For example,
@@ -357,6 +479,26 @@ In general, we write a system as $`A\mathbf{x}=\mathbf{b}`$. If $`A`$ is inverti
 ```
 
 In our example, the unique solution is $`x=2`$ and $`y=1`$. If a square matrix is singular, a system can have no solutions or infinitely many solutions. In particular, $`A\mathbf{x}=\mathbf{0}`$ has a nonzero solution exactly when the square matrix $`A`$ is singular.
+
+> **Try it:** Solve this system for $`x`$ and $`y`$.
+
+```math
+\begin{aligned}
+x+y&=5\\
+2x-y&=1
+\end{aligned}
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Add the equations to eliminate $`y`$: $`3x=6`$, so $`x=2`$. Substitute into $`x+y=5`$ to get $`y=3`$.
+
+In matrix form, the solution checks out:
+
+$`\displaystyle \begin{bmatrix}1&1\\2&-1\end{bmatrix} \begin{bmatrix}2\\3\end{bmatrix} =\begin{bmatrix}5\\1\end{bmatrix}.`$
+
+</details>
 
 ## 3. Eigenvalues and eigenvectors
 
@@ -456,6 +598,23 @@ Therefore, our two eigenvalues are
 
 The polynomial $`\lambda^2-4\lambda+3`$ is called the **characteristic polynomial**.
 
+> **Try it:** Find the eigenvalues of this new practice matrix $`C`$. You will use the same matrix in the next exercise.
+
+```math
+C=\begin{bmatrix}4&1\\2&3\end{bmatrix}.
+```
+
+<details>
+<summary>Check your answer</summary>
+
+Set the characteristic polynomial equal to zero:
+
+$`\displaystyle \begin{aligned} \det(C-\lambda I)&=(4-\lambda)(3-\lambda)-2\\ &=\lambda^2-7\lambda+10\\ &=(\lambda-5)(\lambda-2)=0. \end{aligned}`$
+
+The eigenvalues are $`\lambda=5`$ and $`\lambda=2`$.
+
+</details>
+
 #### Step 2: Find the eigenvectors
 
 Now that we know the eigenvalues, we can substitute each one into
@@ -517,14 +676,26 @@ is an eigenvector with eigenvalue 1.
 
 We have now found both of our eigenvalues and their corresponding eigenvectors. Along the line $`y=x`$, vectors stretch by a factor of 3. Along the line $`y=-x`$, vectors remain unchanged.
 
+> **Try it:** Using the same practice matrix $`C`$ from the previous exercise, find an eigenvector for each eigenvalue. Remember that an eigenvector must be nonzero.
 
-
-> **Try it:** If $`A\mathbf{v}=3\mathbf{v}`$, what happens when you apply $`A`$ twice?
+```math
+C=\begin{bmatrix}4&1\\2&3\end{bmatrix}.
+```
 
 <details>
 <summary>Check your answer</summary>
 
-$`A(A\mathbf{v})=A(3\mathbf{v})=3A\mathbf{v}=9\mathbf{v}`$. Repeating the transformation multiplies the scale factors: after $`k`$ applications, the result is $`3^k\mathbf{v}`$.
+For $`\lambda=5`$, solve
+
+$`\displaystyle (C-5I)\begin{bmatrix}x\\y\end{bmatrix} =\begin{bmatrix}-1&1\\2&-2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix} =\begin{bmatrix}0\\0\end{bmatrix}.`$
+
+Both rows give $`y=x`$, so one eigenvector is $`\begin{bmatrix}1\\1\end{bmatrix}`$.
+
+For $`\lambda=2`$, solve
+
+$`\displaystyle (C-2I)\begin{bmatrix}x\\y\end{bmatrix} =\begin{bmatrix}2&1\\2&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix} =\begin{bmatrix}0\\0\end{bmatrix}.`$
+
+Both rows give $`y=-2x`$, so one eigenvector is $`\begin{bmatrix}1\\-2\end{bmatrix}`$. Any nonzero multiple of either answer is also a valid eigenvector for its corresponding eigenvalue.
 
 </details>
 
@@ -638,15 +809,6 @@ This keeps the stretch along $`[1,1]^T`$ and discards the other direction. It lo
 For a large matrix, storing the three small factors can save space. A $`1000\times800`$ matrix contains 800,000 numbers. With $`k=20`$, the factors need $`1000\cdot20+20+800\cdot20=36{,}020`$ numbers, storing just the diagonal of $`\Sigma_k`$. The saving comes from storing the factors instead of the full reconstructed matrix.
 
 This is useful for compressing images represented as pixel matrices and reducing the number of features in ML. PCA can be computed directly from the SVD of a **centered data matrix**, with the right singular vectors supplying its feature directions. See the [scikit-learn decomposition guide](https://scikit-learn.org/stable/modules/decomposition.html). Smaller singular values contribute less to reconstruction, but they are not automatically noise; choosing what to discard depends on the task.
-
-> **Try it:** A matrix has singular values 5, 2, and 0. What is its rank? If you keep only the largest singular value, is reconstruction exact?
-
-<details>
-<summary>Check your answer</summary>
-
-Its rank is 2 because two singular values are nonzero. Keeping only 5 gives a rank-1 approximation and loses the contribution associated with 2. Keeping both nonzero values reconstructs the matrix exactly, apart from numerical rounding on a computer.
-
-</details>
 
 ## Try the ideas in Python
 
