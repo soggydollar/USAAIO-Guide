@@ -843,20 +843,18 @@ print("Rank-1 approximation:\n", A1)         # [[1.5 1.5]
 
 Both checks should print `True`. NumPy returns singular values as a vector `s`; `np.diag(s)` builds the diagonal matrix. It returns $`V^T`$ directly as `Vt`. The reduced SVD requested here omits extra rows or columns needed only in the full rectangular form. You may see an eigenvector with the opposite sign from the one in the lesson; it represents the same direction and is equally valid.
 
-## Connect the four ideas
+## Summary
 
-| Idea | Question it answers | ML connection |
+| Idea | Question it answers |
 | --- | --- | --- |
-| Vectors and matrices | How do we organize and combine numbers? | Features, datasets, weighted scores |
-| Linear transformations | What does multiplying by a matrix do? | Mix input features into new coordinates |
-| Eigenvalues and eigenvectors | Which directions does a square matrix preserve? | Understand variation through covariance matrices |
-| Matrix decomposition | Can we express a matrix using simpler operations? | PCA, compression, low-rank approximation |
-
-When you meet a matrix in an ML model, ask: **What are its shape, inputs, and outputs? What happens to a simple vector when I multiply by it?** Those questions turn a grid of numbers into something you can reason about.
+| Vectors and matrices | How do we organize and combine numbers? |
+| Linear transformations | What does multiplying by a matrix do? |
+| Eigenvalues and eigenvectors | Which directions does a square matrix preserve? |
+| Matrix decomposition | Can we express a matrix using simpler operations? |
 
 ## Sources and illustration credits
 
-All four graphics were created by the authors credited below and obtained from Wikimedia Commons. They are reproduced unchanged, with descriptive local filenames. Local copies keep the lesson's images available without an external image host; each image retains its listed license or public-domain status.
+All four graphics were created by the authors credited below and obtained from Wikimedia Commons. 
 
 | Graphic | Creator and original source | License / status |
 | --- | --- | --- |
