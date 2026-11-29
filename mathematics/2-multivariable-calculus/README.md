@@ -66,7 +66,7 @@ At $`(1,2)`$, these derivatives are
 \frac{\partial f}{\partial y}(1,2)=7.
 ```
 
-So increasing $`x`$ by a small amount $`h`$, with $`y=2`$ fixed, changes the output by approximately $`8h`$. This is a local approximation: the slope itself can change as we move.
+This means at the point $`(1,2)`$, increasing $`x`$ by $`1`$ would increase the output by $`8`$, and increasing $`y`$ by $`1`$ would increase the output by $`7`$. 
 
 Formally, the partial derivative is a limit:
 
