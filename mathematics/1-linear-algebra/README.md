@@ -846,7 +846,7 @@ Both checks should print `True`. NumPy returns singular values as a vector `s`; 
 ## Summary
 
 | Idea | Question it answers |
-| --- | --- | --- |
+| --- | --- |
 | Vectors and matrices | How do we organize and combine numbers? |
 | Linear transformations | What does multiplying by a matrix do? |
 | Eigenvalues and eigenvectors | Which directions does a square matrix preserve? |
